@@ -1,0 +1,11 @@
+.git
+.github
+.env
+venv
+__pycache__
+*.pyc
+uploads
+*.db
+terraform
+tests
+lambda
