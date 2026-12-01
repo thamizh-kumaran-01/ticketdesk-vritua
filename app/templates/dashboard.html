@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TicketDesk{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Total tickets: <strong>{{ total }}</strong></p>
+<div class="grid">
+  {% for status, count in counts.items() %}
+  <a class="card stat" href="/tickets?status={{ status|urlencode }}">
+    <span class="count">{{ count }}</span>
+    <span>{{ status }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

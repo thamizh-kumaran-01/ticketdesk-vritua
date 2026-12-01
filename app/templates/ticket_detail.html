@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ ticket.id }} - TicketDesk{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>#{{ ticket.id }} {{ ticket.title }}</h1>
+  <p>
+    <span class="badge {{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span>
+    Priority: {{ ticket.priority }} | Created by {{ ticket.creator.username }}
+  </p>
+  <p class="desc">{{ ticket.description or 'No description.' }}</p>
+  {% if ticket.attachment_key %}
+  <p>Attachment: <a href="/tickets/{{ ticket.id }}/attachment">Download</a></p>
+  {% endif %}
+
+  <p class="flow">
+    {% for s in statuses %}<span class="{{ 'current' if s == ticket.status else '' }}">{{ s }}</span>{% if not loop.last %} &rarr; {% endif %}{% endfor %}
+  </p>
+
+  {% if ticket.status != statuses[-1] %}
+  <form method="post" action="/tickets/{{ ticket.id }}/status">
+    <button type="submit">Move to {{ statuses[statuses.index(ticket.status) + 1] }}</button>
+  </form>
+  {% else %}
+  <p>This ticket is closed.</p>
+  {% endif %}
+  <p><a href="/tickets">&larr; Back to tickets</a></p>
+</section>
+{% endblock %}
